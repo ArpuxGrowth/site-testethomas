@@ -44,7 +44,7 @@ export default async function sitemap() {
     // Posts só em português
     ...posts.filter((post) => !redirectedBlogUids.has(post.uid)).map((post) => ({
       url: localizedUrl("pt", `/blog/${post.uid}`),
-      lastModified: post.last_publication_date,
+      lastModified: new Date(post.last_publication_date), // ISO com "Z": o Google recusa o "+0000" que vem da fonte
       changeFrequency: "monthly",
       priority: 0.6,
     })),
